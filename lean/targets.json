@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5102bc4e8b99f395b92cef330569023aa2a128844ae4eb677db5061f5e70b968",
-      "source": {
-        "revision": "ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
-        "path": "README.md",
-        "sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73",
-        "authors": [
-          "Felix Huber"
-        ],
-        "locator": "Felix Huber, OEIS A397209, revision eight, lines two through nine, table and three examples of first occurrences, with the offset specified on line twenty eight.",
-        "prior_credit": "Felix Huber supplied the first occurrence table, examples and Maple procedure in A397209, using his count from A397208. Jianing Song specified the missing value convention in the July revision."
-      },
       "reading": {
         "en": {
           "statement": "Write $p_k$ for the $k$th prime, starting with $p_1=2$. For $k\\ge 1$ let $C(k)$ be the number of primes $q<p_k$ for which $(p_k+q)/4$ is a prime integer. This requires $4\\mid(p_k+q)$.\n\nFor each integer $n\\ge0$ let $F(n)$ be the least positive index $k$ with $C(k)=n$. Set $F(n)=-1$ if no such index exists.\n\nThe values $F(0)$ through $F(53)$, read across successive rows, are\n\n$1,3,7,21,37,50,52,78$\n\n$96,115,129,144,167,174,222,237$\n\n$252,268,271,280,273,354,421,420$\n\n$419,466,463,505,528,546,615,545$\n\n$663,620,636,656,640,659,747,752$\n\n$738,741,892,879,889,916,938,949$\n\n$915,1039,1063,1087,1076,1044$\n\nIn particular $F(0)=1$, $F(1)=3$ and $F(2)=7$. Each value specifies the index of a prime.",
@@ -35,7 +23,43 @@
           "title": "Huber 素数计数中零到五十三各自首次出现的下标",
           "value": "这张有限表逐项确定首次出现的下标，无须假设所有更大的计数都能取到。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+        "correspondence": {
+          "conclusion": "The indicated positive index realizes the count and no earlier positive index does.",
+          "correspondence": "The one based prime index k is shifted down by one for Nat.nth. Every integer from zero up to but excluding that prime is tested exactly once. The predicate requires a prime candidate, divisibility by four and a prime quotient, so integer division cannot admit a fractional quotient. The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+          "definitions": "Count values start at $0$. Prime indices start at $1$. Each positive table entry must realize the stated count and exclude every earlier positive index.",
+          "hypotheses": "An integer count from zero through fifty three inclusive.",
+          "reviewer": "site-review-0fv_41OQ3ibWcz8z7QTjY9QgkZQRqAdjGD69XHeNM7I",
+          "scope": "The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+          "source_statement": "Write $p_k$ for the $k$th prime, starting with $p_1=2$. For $k\\ge 1$ let $C(k)$ be the number of primes $q<p_k$ for which $(p_k+q)/4$ is a prime integer. This requires $4\\mid(p_k+q)$.\n\nFor each integer $n\\ge0$ let $F(n)$ be the least positive index $k$ with $C(k)=n$. Set $F(n)=-1$ if no such index exists.\n\nThe values $F(0)$ through $F(53)$, read across successive rows, are\n\n$1,3,7,21,37,50,52,78$\n\n$96,115,129,144,167,174,222,237$\n\n$252,268,271,280,273,354,421,420$\n\n$419,466,463,505,528,546,615,545$\n\n$663,620,636,656,640,659,747,752$\n\n$738,741,892,879,889,916,938,949$\n\n$915,1039,1063,1087,1076,1044$\n\nIn particular $F(0)=1$, $F(1)=3$ and $F(2)=7$. Each value specifies the index of a prime."
+        },
+        "dependencies": "The increasing sequence of natural primes, natural divisibility, exact division by four and a filtered list of candidates. First occurrences use integer outputs to allow the absent case.",
+        "domains": "Count values start at $0$. Prime indices start at $1$. Each positive table entry must realize the stated count and exclude every earlier positive index.",
+        "evidence": {
+          "audit_sha256": "4e948f13e4e89607fa5d98583b0a8fd0affadb9492056af634679c3abbff5b12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b030c8b3cc4ca447d99619d7559a8d082b2a7b7feebbbca233c1da6cc40f0459"
+        },
+        "nonvacuity": "At index one there is no smaller prime. At index three the prime five pairs only with three. At index seven the prime seventeen pairs with three and eleven.",
+        "preparer": "site-publication-ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
+        "reviewer": "site-review-0fv_41OQ3ibWcz8z7QTjY9QgkZQRqAdjGD69XHeNM7I",
+        "source_sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73",
+        "target_digest": "5102bc4e8b99f395b92cef330569023aa2a128844ae4eb677db5061f5e70b968"
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "Felix Huber, OEIS A397209, revision eight, lines two through nine, table and three examples of first occurrences, with the offset specified on line twenty eight.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber supplied the first occurrence table, examples and Maple procedure in A397209, using his count from A397208. Jianing Song specified the missing value convention in the July revision.",
+        "revision": "ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
+        "sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73"
+      },
+      "state": "ready",
+      "target_digest": "5102bc4e8b99f395b92cef330569023aa2a128844ae4eb677db5061f5e70b968"
     }
   }
 }

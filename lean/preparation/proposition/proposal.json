@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A397208(k)",
+      "id": "prime",
+      "lean_fragment": "Nat.nth Nat.Prime (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A397208(k)",
+      "id": "smaller",
+      "lean_fragment": "List.range p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A397208(k)",
+      "id": "integer",
+      "lean_fragment": "q.Prime ∧ 4 ∣ p + q ∧ ((p + q) / 4).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A397208(k) = n",
+      "id": "count",
+      "lean_fragment": "huberCount k = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest index k",
+      "id": "first",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → j < k → huberCount j ≠ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "index k",
+      "id": "positive",
+      "lean_fragment": "1 ≤ k ∧ z = (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or -1 if no such k exists",
+      "id": "absent",
+      "lean_fragment": "z = -1 ∧ ∀ k : ℕ, 1 ≤ k → huberCount k ≠ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,3,7,21,37,50,52,78,96,115,129,144,167,174,222,237,252,268,271,280,",
+      "id": "head",
+      "lean_fragment": "1,3,7,21,37,50,52,78,96,115,129,144,167,174,222,237,252,268,271,280,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "273,354,421,420,419,466,463,505,528,546,615,545,663,620,636,656,640,",
+      "id": "middle",
+      "lean_fragment": "273,354,421,420,419,466,463,505,528,546,615,545,663,620,636,656,640,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "659,747,752,738,741,892,879,889,916,938,949,915,1039,1063,1087,1076,1044",
+      "id": "tail",
+      "lean_fragment": "659,747,752,738,741,892,879,889,916,938,949,915,1039,1063,1087,1076,1044",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1039,1063,1087,1076,1044",
+      "id": "extent",
+      "lean_fragment": "n < 54",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the smallest index k",
+      "id": "lookup",
+      "lean_fragment": "huberFirstTable[n]? = some z ∧ huberFirst n z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
+  "reading": {
+    "en": {
+      "contribution": "This finite table asks for the least index for each count without assuming that the sequence reaches every larger count.",
+      "credit": "Felix Huber supplied the first occurrence table, examples and Maple procedure in A397209, using his count from A397208. Jianing Song specified the missing value convention in the July revision.",
+      "motivation": "The count fifty three appears before fifty one. At which prime index does each count first occur?",
+      "statement": "Write $p_k$ for the $k$th prime, starting with $p_1=2$. For $k\\ge 1$ let $C(k)$ be the number of primes $q<p_k$ for which $(p_k+q)/4$ is a prime integer. This requires $4\\mid(p_k+q)$.\n\nFor each integer $n\\ge0$ let $F(n)$ be the least positive index $k$ with $C(k)=n$. Set $F(n)=-1$ if no such index exists.\n\nThe values $F(0)$ through $F(53)$, read across successive rows, are\n\n$1,3,7,21,37,50,52,78$\n\n$96,115,129,144,167,174,222,237$\n\n$252,268,271,280,273,354,421,420$\n\n$419,466,463,505,528,546,615,545$\n\n$663,620,636,656,640,659,747,752$\n\n$738,741,892,879,889,916,938,949$\n\n$915,1039,1063,1087,1076,1044$\n\nIn particular $F(0)=1$, $F(1)=3$ and $F(2)=7$. Each value specifies the index of a prime.",
+      "title": "First prime indices for counts from zero through fifty three in Huber’s sequence"
+    },
+    "zh": {
+      "contribution": "这张有限表逐项确定首次出现的下标，无须假设所有更大的计数都能取到。",
+      "credit": "Felix Huber 根据自己的 A397208，在 A397209 给出首次出现表、例子和 Maple 程序。Jianing Song 在七月的修订中补充了缺项约定。",
+      "motivation": "计数五十三比五十一更早出现。每个计数第一次出现时，对应的是第几个素数？",
+      "statement": "按从小到大的顺序把素数记为 $p_1,p_2,\\ldots$，其中 $p_1=2$。对 $k\\ge 1$，在所有满足 $q<p_k$ 的素数 $q$ 中，记使得 $(p_k+q)/4$ 为素数的个数为 $C(k)$。这里要求 $4$ 整除 $p_k+q$。\n\n对非负整数 $n$，记使 $C(k)=n$ 的最小正下标为 $F(n)$。若不存在这样的下标，则规定 $F(n)=-1$。\n\n从 $F(0)$ 到 $F(53)$，依次逐行读取下表。\n\n$1,3,7,21,37,50,52,78$\n\n$96,115,129,144,167,174,222,237$\n\n$252,268,271,280,273,354,421,420$\n\n$419,466,463,505,528,546,615,545$\n\n$663,620,636,656,640,659,747,752$\n\n$738,741,892,879,889,916,938,949$\n\n$915,1039,1063,1087,1076,1044$\n\n特别地，$F(0)=1$，$F(1)=3$，$F(2)=7$。表中给出的是素数的下标。",
+      "title": "Huber 素数计数中零到五十三各自首次出现的下标"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-215929-7DA7-HuberPrimeCountFirstOccurrences",
+  "review_scope": {
+    "boundary_cases": "The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+    "correspondence": {
+      "conclusion": "The indicated positive index realizes the count and no earlier positive index does.",
+      "correspondence": "The one based prime index k is shifted down by one for Nat.nth. Every integer from zero up to but excluding that prime is tested exactly once. The predicate requires a prime candidate, divisibility by four and a prime quotient, so integer division cannot admit a fractional quotient. The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+      "definitions": "Count values start at $0$. Prime indices start at $1$. Each positive table entry must realize the stated count and exclude every earlier positive index.",
+      "hypotheses": "An integer count from zero through fifty three inclusive.",
+      "reviewer": "site-review-0fv_41OQ3ibWcz8z7QTjY9QgkZQRqAdjGD69XHeNM7I",
+      "scope": "The table uses zero based lookup with an integer output. For each positive value the first alternative of huberFirst gives the required index and minimality. The other alternative encodes minus one only for a genuinely missing value. Every entry here is positive.",
+      "source_statement": "Write $p_k$ for the $k$th prime, starting with $p_1=2$. For $k\\ge 1$ let $C(k)$ be the number of primes $q<p_k$ for which $(p_k+q)/4$ is a prime integer. This requires $4\\mid(p_k+q)$.\n\nFor each integer $n\\ge0$ let $F(n)$ be the least positive index $k$ with $C(k)=n$. Set $F(n)=-1$ if no such index exists.\n\nThe values $F(0)$ through $F(53)$, read across successive rows, are\n\n$1,3,7,21,37,50,52,78$\n\n$96,115,129,144,167,174,222,237$\n\n$252,268,271,280,273,354,421,420$\n\n$419,466,463,505,528,546,615,545$\n\n$663,620,636,656,640,659,747,752$\n\n$738,741,892,879,889,916,938,949$\n\n$915,1039,1063,1087,1076,1044$\n\nIn particular $F(0)=1$, $F(1)=3$ and $F(2)=7$. Each value specifies the index of a prime."
+    },
+    "dependencies": "The increasing sequence of natural primes, natural divisibility, exact division by four and a filtered list of candidates. First occurrences use integer outputs to allow the absent case.",
+    "domains": "Count values start at $0$. Prime indices start at $1$. Each positive table entry must realize the stated count and exclude every earlier positive index.",
+    "nonvacuity": "At index one there is no smaller prime. At index three the prime five pairs only with three. At index seven the prime seventeen pairs with three and eleven.",
+    "preparer": "site-publication-ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
+    "reviewer": "site-review-0fv_41OQ3ibWcz8z7QTjY9QgkZQRqAdjGD69XHeNM7I",
+    "source_sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73",
+    "target_digest": "5102bc4e8b99f395b92cef330569023aa2a128844ae4eb677db5061f5e70b968"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "Felix Huber, OEIS A397209, revision eight, lines two through nine, table and three examples of first occurrences, with the offset specified on line twenty eight.",
+    "path": "README.md",
+    "prior_credit": "Felix Huber supplied the first occurrence table, examples and Maple procedure in A397209, using his count from A397208. Jianing Song specified the missing value convention in the July revision.",
+    "revision": "ba27fb2b5d71a1d6617c85519ed0c174bb4e1f96",
+    "sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73"
+  },
+  "source_digest": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73",
+  "sources": {
+    "README.md": {
+      "sha256": "8d43d5404b074afd3588d52d39080d93bb8c09895e42a1286befd0a8a7f66a73"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\n\nnoncomputable def huberPrime (k : ℕ) : ℕ := Nat.nth Nat.Prime (k - 1)\n\nnoncomputable def huberCount (k : ℕ) : ℕ :=\n  let p := huberPrime k\n  ((List.range p).filter (fun q =>\n    decide (q.Prime ∧ 4 ∣ p + q ∧ ((p + q) / 4).Prime))).length\n\ndef huberFirst (n : ℕ) (z : ℤ) : Prop :=\n  (∃ k : ℕ, 1 ≤ k ∧ z = (k : ℤ) ∧ huberCount k = n ∧\n    ∀ j : ℕ, 1 ≤ j → j < k → huberCount j ≠ n) ∨\n  (z = -1 ∧ ∀ k : ℕ, 1 ≤ k → huberCount k ≠ n)\n\ndef huberFirstTable : List ℤ :=\n  [1,3,7,21,37,50,52,78,96,115,129,144,167,174,222,237,252,268,271,280,\n   273,354,421,420,419,466,463,505,528,546,615,545,663,620,636,656,640,\n   659,747,752,738,741,892,879,889,916,938,949,915,1039,1063,1087,1076,1044]\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n < 54 → ∃ z : ℤ, huberFirstTable[n]? = some z ∧ huberFirst n z\n",
+    "state": "preparing",
+    "target_digest": "5102bc4e8b99f395b92cef330569023aa2a128844ae4eb677db5061f5e70b968"
+  },
+  "target_id": "proposition"
+}
